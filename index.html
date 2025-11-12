@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DreamScrape Dynamics - Professional E-commerce</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#3b82f6',
+              secondary: '#1e40af',
+            },
+            borderRadius: {
+              none: '0px',
+              sm: '4px',
+              DEFAULT: '8px',
+              md: '12px',
+              lg: '16px',
+              xl: '20px',
+              '2xl': '24px',
+              '3xl': '32px',
+              full: '9999px',
+              button: '8px',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :where([class^='ri-'])::before {
+        content: '\f3c2';
+      }
+
+      .mobile-menu {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+
+      .cart-count {
+        animation: bounce 0.3s ease-in-out;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-black text-white sticky top-0 z-50">
+      <div class="container mx-auto px-4">
+        <!-- Top Bar -->
+        <div
+          class="flex justify-between items-center py-2 text-sm border-b border-gray-800"
+        >
+          <div class="flex items-center space-x-4">
+            <span>Free shipping on orders over $99</span>
+          </div>
+          <div class="flex items-center space-x-4">
+            <a href="#" class="hover:text-primary transition-colors"
+              >Track Order</a
+            >
+            <a href="#" class="hover:text-primary transition-colors">Help</a>
+            <div class="flex items-center space-x-2">
+              <div class="w-4 h-4 flex items-center justify-center">
+                <i class="ri-global-line text-sm"></i>
+              </div>
+              <span>EN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Header -->
+        <div class="flex justify-between items-center py-4">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <h1 class="font-['Pacifico'] text-2xl">DreamScrape Dynamics</h1>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden lg:flex items-center space-x-8">
+            <a href="#" class="hover:text-primary transition-colors">Home</a>
+            <div class="relative group">
+              <button
+                class="flex items-center space-x-1 hover:text-primary transition-colors"
+              >
+                <span>Products</span>
+                <div class="w-4 h-4 flex items-center justify-center">
+                  <i class="ri-arrow-down-s-line text-sm"></i>
+                </div>
+              </button>
+              <div
+                class="absolute top-full left-0 mt-2 w-48 bg-white text-black rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300"
+              >
+                <a
+                  href="#"
+                  class="block px-4 py-3 hover:bg-gray-50 rounded-t-lg"
+                  >Electronics</a
+                >
+                <a href="#" class="block px-4 py-3 hover:bg-gray-50"
+                  >Accessories</a
+                >
+                <a href="#" class="block px-4 py-3 hover:bg-gray-50"
+                  >Software</a
+                >
+                <a
+                  href="#"
+                  class="block px-4 py-3 hover:bg-gray-50 rounded-b-lg"
+                  >Services</a
+                >
+              </div>
+            </div>
+            <a href="#" class="hover:text-primary transition-colors">About</a>
+            <a href="#" class="hover:text-primary transition-colors">Contact</a>
+          </nav>
+
+          <!-- Search & Actions -->
+          <div class="flex items-center space-x-4">
+            <!-- Search -->
+            <div
+              class="hidden md:flex items-center bg-gray-800 rounded-full px-4 py-2"
+            >
+              <input
+                type="text"
+                placeholder="Search products..."
+                class="bg-transparent text-white placeholder-gray-400 outline-none text-sm w-64"
+              />
+              <div class="w-5 h-5 flex items-center justify-center ml-2">
+                <i class="ri-search-line text-gray-400"></i>
+              </div>
+            </div>
+
+            <!-- User Account -->
+            <button
+              class="w-8 h-8 flex items-center justify-center hover:text-primary transition-colors"
+            >
+              <i class="ri-user-line"></i>
+            </button>
+
+            <!-- Wishlist -->
+            <button
+              class="w-8 h-8 flex items-center justify-center hover:text-primary transition-colors"
+            >
+              <i class="ri-heart-line"></i>
+            </button>
+
+            <!-- Cart -->
+            <button
+              class="relative w-8 h-8 flex items-center justify-center hover:text-primary transition-colors"
+              id="cartBtn"
+            >
+              <i class="ri-shopping-cart-line"></i>
+              <span
+                class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center cart-count"
+                id="cartCount"
+                >0</span
+              >
+            </button>
+
+            <!-- Mobile Menu Toggle -->
+            <button
+              class="lg:hidden w-8 h-8 flex items-center justify-center"
+              id="mobileMenuBtn"
+            >
+              <i class="ri-menu-line"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-50 mobile-menu"
+        id="mobileMenu"
+      >
+        <div class="w-80 bg-black h-full overflow-y-auto">
+          <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+              <h2 class="font-['Pacifico'] text-xl">Menu</h2>
+              <button
+                class="w-8 h-8 flex items-center justify-center"
+                id="closeMobileMenu"
+              >
+                <i class="ri-close-line"></i>
+              </button>
+            </div>
+
+            <!-- Mobile Search -->
+            <div class="mb-6">
+              <div class="flex items-center bg-gray-800 rounded-full px-4 py-2">
+                <input
+                  type="text"
+                  placeholder="Search products..."
+                  class="bg-transparent text-white placeholder-gray-400 outline-none text-sm flex-1"
+                />
+                <div class="w-5 h-5 flex items-center justify-center ml-2">
+                  <i class="ri-search-line text-gray-400"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <nav class="space-y-2">
+              <a href="#" class="block py-3 px-4 hover:bg-gray-800 rounded"
+                >Home</a
+              >
+              <div class="mobile-dropdown">
+                <button
+                  class="flex justify-between items-center w-full py-3 px-4 hover:bg-gray-800 rounded"
+                  onclick="toggleMobileDropdown(this)"
+                >
+                  <span>Products</span>
+                  <div class="w-4 h-4 flex items-center justify-center">
+                    <i class="ri-arrow-down-s-line text-sm"></i>
+                  </div>
+                </button>
+                <div class="ml-4 space-y-1 hidden">
+                  <a
+                    href="#"
+                    class="block py-2 px-4 text-gray-300 hover:text-white"
+                    >Electronics</a
+                  >
+                  <a
+                    href="#"
+                    class="block py-2 px-4 text-gray-300 hover:text-white"
+                    >Accessories</a
+                  >
+                  <a
+                    href="#"
+                    class="block py-2 px-4 text-gray-300 hover:text-white"
+                    >Software</a
+                  >
+                  <a
+                    href="#"
+                    class="block py-2 px-4 text-gray-300 hover:text-white"
+                    >Services</a
+                  >
+                </div>
+              </div>
+              <a href="#" class="block py-3 px-4 hover:bg-gray-800 rounded"
+                >About</a
+              >
+              <a href="#" class="block py-3 px-4 hover:bg-gray-800 rounded"
+                >Contact</a
+              >
+              <a href="#" class="block py-3 px-4 hover:bg-gray-800 rounded"
+                >Track Order</a
+              >
+              <a href="#" class="block py-3 px-4 hover:bg-gray-800 rounded"
+                >Help</a
+              >
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-black text-white py-20 overflow-hidden">
+      <div
+        class="absolute inset-0"
+        style="
+          background-image: url('https://readdy.ai/api/search-image?query=modern%20technology%20workspace%20with%20sleek%20devices%20and%20digital%20interfaces%2C%20futuristic%20blue%20lighting%2C%20professional%20clean%20background%2C%20high-tech%20atmosphere%2C%20minimalist%20design%20elements%2C%20gradient%20lighting%20effects&width=1920&height=800&seq=hero1&orientation=landscape');
+          background-size: cover;
+          background-position: center;
+        "
+      ></div>
+      <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+      <div class="container mx-auto px-4 relative z-10">
+        <div class="max-w-4xl">
+          <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+            Next-Gen<br />
+            <span class="text-primary">Technology</span><br />
+            Solutions
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl">
+            Discover cutting-edge products that transform your digital
+            experience. Premium quality, innovative design, unmatched
+            performance.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button
+              class="bg-primary hover:bg-blue-600 text-white px-8 py-4 !rounded-button text-lg font-semibold transition-colors whitespace-nowrap"
+            >
+              Shop Now
+            </button>
+            <button
+              class="border-2 border-white text-white hover:bg-white hover:text-black px-8 py-4 !rounded-button text-lg font-semibold transition-colors whitespace-nowrap"
+            >
+              Learn More
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Featured Categories
+          </h2>
+          <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+            Explore our premium collection of technology products designed for
+            modern professionals
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="group cursor-pointer">
+            <div
+              class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+            >
+              <div
+                class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform"
+              >
+                <i class="ri-smartphone-line text-white text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-2">
+                Mobile Devices
+              </h3>
+              <p class="text-gray-600 text-sm">
+                Latest smartphones and tablets
+              </p>
+            </div>
+          </div>
+
+          <div class="group cursor-pointer">
+            <div
+              class="bg-gradient-to-br from-purple-50 to-pink-100 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+            >
+              <div
+                class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform"
+              >
+                <i class="ri-computer-line text-white text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-2">
+                Computers
+              </h3>
+              <p class="text-gray-600 text-sm">
+                High-performance laptops & desktops
+              </p>
+            </div>
+          </div>
+
+          <div class="group cursor-pointer">
+            <div
+              class="bg-gradient-to-br from-green-50 to-emerald-100 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+            >
+              <div
+                class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform"
+              >
+                <i class="ri-headphone-line text-white text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-2">Audio</h3>
+              <p class="text-gray-600 text-sm">Premium headphones & speakers</p>
+            </div>
+          </div>
+
+          <div class="group cursor-pointer">
+            <div
+              class="bg-gradient-to-br from-orange-50 to-red-100 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+            >
+              <div
+                class="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform"
+              >
+                <i class="ri-gamepad-line text-white text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-2">Gaming</h3>
+              <p class="text-gray-600 text-sm">Gaming accessories & gear</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center mb-12">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+              Best Sellers
+            </h2>
+            <p class="text-gray-600">Most popular products this month</p>
+          </div>
+          <button
+            class="text-primary hover:text-secondary font-semibold flex items-center space-x-2 whitespace-nowrap"
+          >
+            <span>View All</span>
+            <div class="w-4 h-4 flex items-center justify-center">
+              <i class="ri-arrow-right-line"></i>
+            </div>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Product 1 -->
+          <div
+            class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden group"
+          >
+            <div class="relative">
+              <img
+                src="https://readdy.ai/api/search-image?query=premium%20wireless%20bluetooth%20headphones%20with%20modern%20design%2C%20sleek%20black%20finish%2C%20professional%20product%20photography%2C%20white%20background%2C%20studio%20lighting%2C%20high%20quality%20commercial%20image&width=400&height=300&seq=prod1&orientation=landscape"
+                alt="Premium Wireless Headphones"
+                class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+              />
+              <div
+                class="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded text-xs font-semibold"
+              >
+                -20%
+              </div>
+              <button
+                class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="ri-heart-line text-gray-600 hover:text-red-500"></i>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900 mb-2">
+                Premium Wireless Headphones
+              </h3>
+              <div class="flex items-center mb-2">
+                <div class="flex text-yellow-400 text-sm">
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-half-fill"></i>
+                </div>
+                <span class="text-gray-500 text-sm ml-2">(128)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span class="text-lg font-bold text-gray-900">$159.99</span>
+                  <span class="text-sm text-gray-500 line-through"
+                    >$199.99</span
+                  >
+                </div>
+                <button
+                  class="bg-primary hover:bg-blue-600 text-white px-4 py-2 !rounded-button text-sm font-semibold transition-colors whitespace-nowrap"
+                  onclick="addToCart('Premium Wireless Headphones', 159.99)"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div
+            class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden group"
+          >
+            <div class="relative">
+              <img
+                src="https://readdy.ai/api/search-image?query=modern%20smartphone%20with%20sleek%20design%2C%20premium%20metallic%20finish%2C%20professional%20product%20photography%2C%20white%20background%2C%20studio%20lighting%2C%20high%20quality%20commercial%20image%2C%20latest%20technology&width=400&height=300&seq=prod2&orientation=landscape"
+                alt="Smart Phone Pro Max"
+                class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+              />
+              <div
+                class="absolute top-3 left-3 bg-green-500 text-white px-2 py-1 rounded text-xs font-semibold"
+              >
+                New
+              </div>
+              <button
+                class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="ri-heart-line text-gray-600 hover:text-red-500"></i>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900 mb-2">
+                Smart Phone Pro Max
+              </h3>
+              <div class="flex items-center mb-2">
+                <div class="flex text-yellow-400 text-sm">
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                </div>
+                <span class="text-gray-500 text-sm ml-2">(256)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span class="text-lg font-bold text-gray-900">$899.99</span>
+                </div>
+                <button
+                  class="bg-primary hover:bg-blue-600 text-white px-4 py-2 !rounded-button text-sm font-semibold transition-colors whitespace-nowrap"
+                  onclick="addToCart('Smart Phone Pro Max', 899.99)"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div
+            class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden group"
+          >
+            <div class="relative">
+              <img
+                src="https://readdy.ai/api/search-image?query=sleek%20laptop%20computer%20with%20modern%20design%2C%20silver%20metallic%20finish%2C%20professional%20product%20photography%2C%20white%20background%2C%20studio%20lighting%2C%20high%20quality%20commercial%20image%2C%20ultrabook%20style&width=400&height=300&seq=prod3&orientation=landscape"
+                alt="Ultra Laptop Pro"
+                class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+              />
+              <button
+                class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="ri-heart-line text-gray-600 hover:text-red-500"></i>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900 mb-2">Ultra Laptop Pro</h3>
+              <div class="flex items-center mb-2">
+                <div class="flex text-yellow-400 text-sm">
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-line"></i>
+                </div>
+                <span class="text-gray-500 text-sm ml-2">(89)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span class="text-lg font-bold text-gray-900">$1,299.99</span>
+                </div>
+                <button
+                  class="bg-primary hover:bg-blue-600 text-white px-4 py-2 !rounded-button text-sm font-semibold transition-colors whitespace-nowrap"
+                  onclick="addToCart('Ultra Laptop Pro', 1299.99)"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div
+            class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden group"
+          >
+            <div class="relative">
+              <img
+                src="https://readdy.ai/api/search-image?query=wireless%20gaming%20mouse%20with%20RGB%20lighting%2C%20ergonomic%20design%2C%20professional%20product%20photography%2C%20white%20background%2C%20studio%20lighting%2C%20high%20quality%20commercial%20image%2C%20modern%20gaming%20peripheral&width=400&height=300&seq=prod4&orientation=landscape"
+                alt="Gaming Mouse RGB"
+                class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+              />
+              <div
+                class="absolute top-3 left-3 bg-purple-500 text-white px-2 py-1 rounded text-xs font-semibold"
+              >
+                Hot
+              </div>
+              <button
+                class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="ri-heart-line text-gray-600 hover:text-red-500"></i>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900 mb-2">Gaming Mouse RGB</h3>
+              <div class="flex items-center mb-2">
+                <div class="flex text-yellow-400 text-sm">
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-half-fill"></i>
+                </div>
+                <span class="text-gray-500 text-sm ml-2">(203)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span class="text-lg font-bold text-gray-900">$79.99</span>
+                </div>
+                <button
+                  class="bg-primary hover:bg-blue-600 text-white px-4 py-2 !rounded-button text-sm font-semibold transition-colors whitespace-nowrap"
+                  onclick="addToCart('Gaming Mouse RGB', 79.99)"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center mb-12">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+              New Arrivals
+            </h2>
+            <p class="text-gray-600">
+              Latest products just added to our collection
+            </p>
+          </div>
+          <button
+            class="text-primary hover:text-secondary font-semibold flex items-center space-x-2 whitespace-nowrap"
+          >
+            <span>View All</span>
+            <div class="w-4 h-4 flex items-center justify-center">
+              <i class="ri-arrow-right-line"></i>
+            </div>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Product 5 -->
+          <div
+            class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden group border"
+          >
+            <div class="relative">
+              <img
+                src="https://readdy.ai/api/search-image?query=wireless%20earbuds%20with%20charging%20case%2C%20premium%20white%20design%2C%20professional%20product%20photography%2C%20white%20background%2C%20studio%20lighting%2C%20high%20quality%20commercial%20image%2C%20modern%20audio%20technology&width=400&height=300&seq=prod5&orientation=landscape"
+                alt="Wireless Earbuds Pro"
+                class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+              />
+              <div
+                class="absolute top-3 left-3 bg-blue-500 text-white px-2 py-1 rounded text-xs font-semibold"
+              >
+                New
+              </div>
+              <button
+                class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="ri-heart-line text-gray-600 hover:text-red-500"></i>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900 mb-2">
+                Wireless Earbuds Pro
+              </h3>
+              <div class="flex items-center mb-2">
+                <div class="flex text-yellow-400 text-sm">
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                </div>
+                <span class="text-gray-500 text-sm ml-2">(45)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span class="text-lg font-bold text-gray-900">$199.99</span>
+                </div>
+                <button
+                  class="bg-primary hover:bg-blue-600 text-white px-4 py-2 !rounded-button text-sm font-semibold transition-colors whitespace-nowrap"
+                  onclick="addToCart('Wireless Earbuds Pro', 199.99)"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div
+            class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden group border"
+          >
+            <div class="relative">
+              <img
+                src="https://readdy.ai/api/search-image?query=smart%20watch%20with%20digital%20display%2C%20modern%20wearable%20technology%2C%20professional%20product%20photography%2C%20white%20background%2C%20studio%20lighting%2C%20high%20quality%20commercial%20image%2C%20fitness%20tracker&width=400&height=300&seq=prod6&orientation=landscape"
+                alt="Smart Watch Series X"
+                class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+              />
+              <div
+                class="absolute top-3 left-3 bg-blue-500 text-white px-2 py-1 rounded text-xs font-semibold"
+              >
+                New
+              </div>
+              <button
+                class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="ri-heart-line text-gray-600 hover:text-red-500"></i>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900 mb-2">
+                Smart Watch Series X
+              </h3>
+              <div class="flex items-center mb-2">
+                <div class="flex text-yellow-400 text-sm">
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-line"></i>
+                </div>
+                <span class="text-gray-500 text-sm ml-2">(67)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span class="text-lg font-bold text-gray-900">$349.99</span>
+                </div>
+                <button
+                  class="bg-primary hover:bg-blue-600 text-white px-4 py-2 !rounded-button text-sm font-semibold transition-colors whitespace-nowrap"
+                  onclick="addToCart('Smart Watch Series X', 349.99)"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 7 -->
+          <div
+            class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden group border"
+          >
+            <div class="relative">
+              <img
+                src="https://readdy.ai/api/search-image?query=portable%20bluetooth%20speaker%20with%20modern%20design%2C%20premium%20black%20finish%2C%20professional%20product%20photography%2C%20white%20background%2C%20studio%20lighting%2C%20high%20quality%20commercial%20image%2C%20wireless%20audio%20device&width=400&height=300&seq=prod7&orientation=landscape"
+                alt="Bluetooth Speaker Max"
+                class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+              />
+              <div
+                class="absolute top-3 left-3 bg-blue-500 text-white px-2 py-1 rounded text-xs font-semibold"
+              >
+                New
+              </div>
+              <button
+                class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="ri-heart-line text-gray-600 hover:text-red-500"></i>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900 mb-2">
+                Bluetooth Speaker Max
+              </h3>
+              <div class="flex items-center mb-2">
+                <div class="flex text-yellow-400 text-sm">
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-half-fill"></i>
+                </div>
+                <span class="text-gray-500 text-sm ml-2">(92)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span class="text-lg font-bold text-gray-900">$129.99</span>
+                </div>
+                <button
+                  class="bg-primary hover:bg-blue-600 text-white px-4 py-2 !rounded-button text-sm font-semibold transition-colors whitespace-nowrap"
+                  onclick="addToCart('Bluetooth Speaker Max', 129.99)"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 8 -->
+          <div
+            class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden group border"
+          >
+            <div class="relative">
+              <img
+                src="https://readdy.ai/api/search-image?query=wireless%20charging%20pad%20with%20LED%20indicators%2C%20sleek%20modern%20design%2C%20professional%20product%20photography%2C%20white%20background%2C%20studio%20lighting%2C%20high%20quality%20commercial%20image%2C%20qi%20wireless%20charger&width=400&height=300&seq=prod8&orientation=landscape"
+                alt="Wireless Charger Pad"
+                class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+              />
+              <div
+                class="absolute top-3 left-3 bg-blue-500 text-white px-2 py-1 rounded text-xs font-semibold"
+              >
+                New
+              </div>
+              <button
+                class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="ri-heart-line text-gray-600 hover:text-red-500"></i>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900 mb-2">
+                Wireless Charger Pad
+              </h3>
+              <div class="flex items-center mb-2">
+                <div class="flex text-yellow-400 text-sm">
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-line"></i>
+                </div>
+                <span class="text-gray-500 text-sm ml-2">(134)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span class="text-lg font-bold text-gray-900">$49.99</span>
+                </div>
+                <button
+                  class="bg-primary hover:bg-blue-600 text-white px-4 py-2 !rounded-button text-sm font-semibold transition-colors whitespace-nowrap"
+                  onclick="addToCart('Wireless Charger Pad', 49.99)"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section
+      class="py-16 bg-gradient-to-r from-primary to-secondary text-white"
+    >
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Special Offers</h2>
+          <p class="text-blue-100 text-lg">
+            Limited time deals you don't want to miss
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Offer 1 -->
+          <div
+            class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8 text-center"
+          >
+            <div
+              class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+              <i class="ri-gift-line text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Free Shipping</h3>
+            <p class="text-blue-100 mb-6">
+              On all orders over $99. No minimum purchase required for premium
+              members.
+            </p>
+            <button
+              class="bg-white text-primary hover:bg-gray-100 px-6 py-3 !rounded-button font-semibold transition-colors whitespace-nowrap"
+            >
+              Learn More
+            </button>
+          </div>
+
+          <!-- Offer 2 -->
+          <div
+            class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8 text-center"
+          >
+            <div
+              class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+              <i class="ri-percent-line text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">30% Off</h3>
+            <p class="text-blue-100 mb-6">
+              Student discount on all electronics. Verify your student status to
+              unlock savings.
+            </p>
+            <button
+              class="bg-white text-primary hover:bg-gray-100 px-6 py-3 !rounded-button font-semibold transition-colors whitespace-nowrap"
+            >
+              Get Discount
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-gray-900 text-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Stay Updated</h2>
+          <p class="text-gray-300 text-lg mb-8">
+            Subscribe to our newsletter for the latest products, exclusive
+            offers, and tech news.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <input
+              type="email"
+              placeholder="Enter your email address"
+              class="flex-1 px-4 py-3 rounded-lg bg-gray-800 text-white placeholder-gray-400 border border-gray-700 focus:border-primary focus:outline-none"
+            />
+            <button
+              class="bg-primary hover:bg-blue-600 text-white px-6 py-3 !rounded-button font-semibold transition-colors whitespace-nowrap"
+            >
+              Subscribe
+            </button>
+          </div>
+
+          <p class="text-gray-400 text-sm mt-4">
+            We respect your privacy. Unsubscribe at any time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <!-- Company Info -->
+          <div>
+            <h3 class="font-['Pacifico'] text-xl mb-4">DreamScrape Dynamics</h3>
+            <p class="text-gray-400 mb-4">
+              Leading provider of cutting-edge technology solutions for modern
+              professionals and enthusiasts worldwide.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors"
+              >
+                <i class="ri-facebook-fill"></i>
+              </a>
+              <a
+                href="#"
+                class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors"
+              >
+                <i class="ri-twitter-fill"></i>
+              </a>
+              <a
+                href="#"
+                class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors"
+              >
+                <i class="ri-instagram-fill"></i>
+              </a>
+              <a
+                href="#"
+                class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors"
+              >
+                <i class="ri-linkedin-fill"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Products</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Blog</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Customer Service -->
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Customer Service</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Help Center</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Track Order</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Returns</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Warranty</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+            <div class="space-y-3">
+              <div class="flex items-center space-x-3">
+                <div class="w-5 h-5 flex items-center justify-center">
+                  <i class="ri-phone-line text-gray-400"></i>
+                </div>
+                <span class="text-gray-400">+1 (555) 123-4567</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <div class="w-5 h-5 flex items-center justify-center">
+                  <i class="ri-mail-line text-gray-400"></i>
+                </div>
+                <span class="text-gray-400">support@dreamscript.com</span>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div class="w-5 h-5 flex items-center justify-center mt-1">
+                  <i class="ri-map-pin-line text-gray-400"></i>
+                </div>
+                <span class="text-gray-400"
+                  >123 Tech Street, Innovation District, San Francisco, CA
+                  94105</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="border-t border-gray-800 pt-8 mb-8">
+          <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+              <h5 class="text-sm font-semibold text-gray-400 mb-2">
+                We Accept
+              </h5>
+              <div class="flex space-x-4">
+                <div class="w-8 h-8 flex items-center justify-center">
+                  <i class="ri-visa-fill text-2xl text-blue-600"></i>
+                </div>
+                <div class="w-8 h-8 flex items-center justify-center">
+                  <i class="ri-mastercard-fill text-2xl text-red-500"></i>
+                </div>
+                <div class="w-8 h-8 flex items-center justify-center">
+                  <i class="ri-paypal-fill text-2xl text-blue-500"></i>
+                </div>
+                <div class="w-8 h-8 flex items-center justify-center">
+                  <i class="ri-apple-fill text-2xl text-white"></i>
+                </div>
+              </div>
+            </div>
+            <div class="text-center">
+              <div class="flex items-center space-x-2 text-green-400 mb-2">
+                <div class="w-4 h-4 flex items-center justify-center">
+                  <i class="ri-shield-check-line"></i>
+                </div>
+                <span class="text-sm font-semibold">Secure Shopping</span>
+              </div>
+              <p class="text-xs text-gray-400">SSL Encrypted & PCI Compliant</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-800 pt-8">
+          <div class="flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 text-sm mb-4 md:mb-0">
+              &copy;
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              DreamScrape Dynamics. All rights reserved.
+            </p>
+            <div class="flex space-x-6 text-sm">
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white transition-colors"
+                >Privacy Policy</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white transition-colors"
+                >Terms of Service</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white transition-colors"
+                >Cookie Policy</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script id="mobileMenuScript">
+      document.addEventListener('DOMContentLoaded', function () {
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+
+        mobileMenuBtn.addEventListener('click', function () {
+          mobileMenu.classList.add('open');
+        });
+
+        closeMobileMenu.addEventListener('click', function () {
+          mobileMenu.classList.remove('open');
+        });
+
+        mobileMenu.addEventListener('click', function (e) {
+          if (e.target === mobileMenu) {
+            mobileMenu.classList.remove('open');
+          }
+        });
+      });
+
+      function toggleMobileDropdown(button) {
+        const dropdown = button.nextElementSibling;
+        const icon = button.querySelector('i');
+
+        if (dropdown.classList.contains('hidden')) {
+          dropdown.classList.remove('hidden');
+          icon.classList.remove('ri-arrow-down-s-line');
+          icon.classList.add('ri-arrow-up-s-line');
+        } else {
+          dropdown.classList.add('hidden');
+          icon.classList.remove('ri-arrow-up-s-line');
+          icon.classList.add('ri-arrow-down-s-line');
+        }
+      }
+    </script>
+
+    <script id="cartScript">
+      let cartItems = [];
+      let cartCount = 0;
+
+      function addToCart(productName, price) {
+        cartItems.push({ name: productName, price: price });
+        cartCount++;
+
+        const cartCountElement = document.getElementById('cartCount');
+        cartCountElement.textContent = cartCount;
+        cartCountElement.classList.add('cart-count');
+
+        setTimeout(() => {
+          cartCountElement.classList.remove('cart-count');
+        }, 300);
+
+        showNotification(`${productName} added to cart!`);
+      }
+
+      function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.className =
+          'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+        notification.textContent = message;
+
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.classList.remove('translate-x-full');
+        }, 100);
+
+        setTimeout(() => {
+          notification.classList.add('translate-x-full');
+          setTimeout(() => {
+            document.body.removeChild(notification);
+          }, 300);
+        }, 3000);
+      }
+    </script>
+    <script>
+      !(function (t, e) {
+        var o, n, p, r;
+        e.__SV ||
+          ((window.posthog = e),
+          (e._i = []),
+          (e.init = function (i, s, a) {
+            function g(t, e) {
+              var o = e.split('.');
+              2 == o.length && ((t = t[o[0]]), (e = o[1])),
+                (t[e] = function () {
+                  t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
+                });
+            }
+            ((p = t.createElement('script')).type = 'text/javascript'),
+              (p.crossOrigin = 'anonymous'),
+              (p.async = !0),
+              (p.src =
+                s.api_host.replace('.i.posthog.com', '-assets.i.posthog.com') +
+                '/static/array.js'),
+              (r = t.getElementsByTagName('script')[0]).parentNode.insertBefore(
+                p,
+                r
+              );
+            var u = e;
+            for (
+              void 0 !== a ? (u = e[a] = []) : (a = 'posthog'),
+                u.people = u.people || [],
+                u.toString = function (t) {
+                  var e = 'posthog';
+                  return (
+                    'posthog' !== a && (e += '.' + a), t || (e += ' (stub)'), e
+                  );
+                },
+                u.people.toString = function () {
+                  return u.toString(1) + '.people (stub)';
+                },
+                o =
+                  'init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug'.split(
+                    ' '
+                  ),
+                n = 0;
+              n < o.length;
+              n++
+            )
+              g(u, o[n]);
+            e._i.push([i, s, a]);
+          }),
+          (e.__SV = 1));
+      })(document, window.posthog || []);
+      posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+        api_host: 'https://us.i.posthog.com',
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        capture_performance: {
+          web_vitals: false,
+        },
+        rageclick: false,
+      });
+      window.shareKey = 'r-HoVRVqagzJc9XFtxs9_Q';
+      window.host = 'readdy.ai';
+    </script>
+  </body>
+</html>
